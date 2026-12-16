@@ -132,6 +132,10 @@ nav .wrap {
   display: none;
 }
 
+#adat {
+  display: none;
+}
+
 .burger {
   display: none;
   flex-direction: column;
@@ -407,6 +411,15 @@ footer .wrap {
     padding: 0 0 0 16px;
     background: none;
     border: none;
+  }
+
+  .has:hover .sub,
+  .has:focus-within .sub {
+    display: none;
+  }
+
+  #adat:checked ~ .sub {
+    display: block;
   }
 
   .hero {
