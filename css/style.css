@@ -447,6 +447,20 @@ footer .wrap {
     height: auto;
     aspect-ratio: 4 / 3;
   }
+
+  footer .wrap {
+    flex-direction: column;
+    gap: 14px;
+    text-align: center;
+  }
+
+  footer .logo {
+    justify-content: center;
+  }
+
+  .moto {
+    flex: none;
+  }
 }
 
 @media (max-width: 380px) {
