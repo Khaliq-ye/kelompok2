@@ -408,6 +408,32 @@ footer .wrap {
     background: none;
     border: none;
   }
+
+  .hero {
+    min-height: auto;
+    padding: 32px 0;
+  }
+
+  .hero .wrap {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 24px;
+  }
+
+  .hero h1 {
+    font-size: 34px;
+  }
+
+  .hero p {
+    font-size: 16px;
+  }
+
+  .hero-img {
+    flex: none;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+  }
 }
 
 @media (max-width: 380px) {
