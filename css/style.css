@@ -69,6 +69,7 @@ nav .wrap {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   height: 62px;
 }
 
@@ -125,6 +126,44 @@ nav .wrap {
 .has:hover .sub,
 .has:focus-within .sub {
   display: block;
+}
+
+#toggle {
+  display: none;
+}
+
+.burger {
+  display: none;
+  flex-direction: column;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 2px solid #ffbf00;
+  border-radius: 8px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.burger span {
+  display: block;
+  height: 3px;
+  background: #ffbf00;
+  border-radius: 2px;
+  transition: transform 0.3s, opacity 0.3s;
+}
+
+#toggle:checked + .burger span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+
+#toggle:checked + .burger span:nth-child(2) {
+  opacity: 0;
+}
+
+#toggle:checked + .burger span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 .hero {
@@ -321,38 +360,21 @@ footer .wrap {
   object-fit: contain;
 }
 
-#toggle { display: none; }
-
-.burger {
-  display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 44px;
-  height: 44px;
-  padding: 10px;
-  border: 2px solid #ffbf00;
-  border-radius: 8px;
-  cursor: pointer;
-}
-
-.burger span {
-  display: block;
-  height: 3px;
-  background: #ffbf00;
-  border-radius: 2px;
-  transition: transform 0.3s, opacity 0.3s;
-}
-
-#toggle:checked + .burger span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
-#toggle:checked + .burger span:nth-child(2) { opacity: 0; }
-#toggle:checked + .burger span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
-
 @media (max-width: 768px) {
-  .logo { font-size: 15px; line-height: 1.2; }
-  .logo img { width: 44px; height: 44px; }
+  .logo {
+    font-size: 14px;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
 
-  .burger { display: flex; }
+  .logo img {
+    width: 40px;
+    height: 40px;
+  }
+
+  .burger {
+    display: flex;
+  }
 
   .menu {
     display: none;
@@ -367,7 +389,9 @@ footer .wrap {
     border-bottom: 3px solid #ffbf00;
   }
 
-  #toggle:checked ~ .menu { display: flex; }
+  #toggle:checked ~ .menu {
+    display: flex;
+  }
 
   .menu a,
   .menu .dd {
@@ -383,5 +407,16 @@ footer .wrap {
     padding: 0 0 0 16px;
     background: none;
     border: none;
+  }
+}
+
+@media (max-width: 380px) {
+  .logo {
+    font-size: 12px;
+  }
+
+  .logo img {
+    width: 34px;
+    height: 34px;
   }
 }
